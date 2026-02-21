@@ -3,7 +3,7 @@ FROM python:3.13-slim
 
 WORKDIR /app
 
-# Install system deps (poppler-utils as pdf2image fallback; PyMuPDF is primary and needs no system deps)
+# Install system deps
 RUN apt-get update && apt-get install -y \
     poppler-utils \
     && rm -rf /var/lib/apt/lists/*

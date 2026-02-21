@@ -15,10 +15,6 @@ venv/
 env/
 .venv/
 
-# Environment files (never commit real secrets)
-.env
-.env.dev
-.env.prod
 
 # Django
 *.log

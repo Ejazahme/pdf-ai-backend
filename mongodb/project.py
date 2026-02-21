@@ -20,7 +20,7 @@ class Project(me.Document):
 
     STATUS_CHOICES = (
         "created",             # PDF uploaded, not yet processed
-        "extracting_images",   # PDF→PNG conversion running
+        "extracting_images",   # PDF to PNG conversion running
         "done_extraction",     # All pages extracted, Gemini not started yet
         "processing",          # Gemini calls in progress
         "partially_completed", # Some pages done, some failed
@@ -36,7 +36,7 @@ class Project(me.Document):
 
     status = me.StringField(choices=STATUS_CHOICES, default="created")
 
-    # ── Image stats ───────────────────────────────────────────────
+    # Image stats
     total_images    = me.IntField(default=0)  # pages extracted from PDF
     total_completed = me.IntField(default=0)  # pages Gemini finished OK
     total_failed    = me.IntField(default=0)  # pages Gemini failed

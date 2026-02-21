@@ -18,7 +18,7 @@ def connect_mongodb() -> None:
 
     try:
         mongoengine.connect(db=db_name, host=uri, alias="default")
-        logger.info("MongoDB connected → db: %s", db_name)
+        logger.info("MongoDB connected to db: %s", db_name)
     except Exception as exc:
         logger.error("MongoDB connection failed: %s", exc)
         raise

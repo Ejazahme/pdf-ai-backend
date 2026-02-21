@@ -17,10 +17,10 @@ from mongodb.processing_job import ProcessingJob  # noqa: F401
 
 logger = logging.getLogger(__name__)
 
-LOCK_TIMEOUT_MINUTES = 10   # reclaim jobs stuck longer than this
+LOCK_TIMEOUT_MINUTES = 180  # reclaim jobs stuck longer than this
 
 
-# ─── Public helpers ──────────────────────────────────────────────────────────
+# Public helpers
 
 def enqueue_project(project_id: str) -> ProcessingJob:
     """

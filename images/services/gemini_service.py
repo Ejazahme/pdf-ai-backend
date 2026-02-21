@@ -51,12 +51,11 @@ def analyse_image(image_path: str, prompt: str) -> str:
         logger.error("Image not found: %s", image_path)
         return f"[ERROR] Image file not found: {image_path}"
 
-    # ── Simulation mode ───────────────────────────────────────────────────────
     if getattr(settings, "SIMULATE_GEMINI", False):
         logger.info("[SIM] Skipping Gemini API for %s", path.name)
         return _simulate_analysis(image_path, prompt)
 
-    # ── Real Gemini API call ──────────────────────────────────────────────────
+    #Real Gemini API call
     try:
         model = _get_model()
 

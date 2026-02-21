@@ -39,8 +39,7 @@ logger = logging.getLogger(__name__)
 _WORKER_ID = str(uuid.uuid4())[:8]
 
 
-# ─── Entry points ─────────────────────────────────────────────────────────────
-
+#Entry points 
 def run_next_job() -> bool:
     """
     Try to claim and execute the next queued job.
@@ -74,7 +73,7 @@ def run_job_for_project(project_id: str) -> None:
     _execute_job(job)
 
 
-# ─── Internal pipeline ────────────────────────────────────────────────────────
+# Internal pipeline 
 
 def _execute_job(job: ProcessingJob) -> None:
     from mongodb.image_result import ImageResult
@@ -93,7 +92,7 @@ def _execute_job(job: ProcessingJob) -> None:
     original_pages_dir  = os.path.join(project_dir, "original_pages")
     ai_pages_dir        = os.path.join(project_dir, "ai_pages")
 
-    # ── Phase 1: Extract images ───────────────────────────────────────────────
+    #  Phase 1: Extract images 
     if project.status not in ("done_extraction", "processing", "partially_completed", "completed"):
         try:
             project.status = "extracting_images"
@@ -150,7 +149,7 @@ def _execute_job(job: ProcessingJob) -> None:
             fail_job(job, str(exc))
             return
 
-    # ── Phase 2: Gemini processing ────────────────────────────────────────────
+    #  Phase 2: Gemini processing 
     project.status = "processing"
     project.save()
 
@@ -188,7 +187,7 @@ def _execute_job(job: ProcessingJob) -> None:
         image_result.save()
         logger.info("Page %d → %s", image_result.page_number, image_result.status)
 
-    # ── Final stats & project status ──────────────────────────────────────────
+    #  Final stats & project status 
     project.reload()
     total_completed = ImageResult.objects(project_id=str(project.id), status="completed").count()
     total_failed    = ImageResult.objects(project_id=str(project.id), status="failed").count()
